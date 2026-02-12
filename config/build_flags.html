@@ -1,0 +1,310 @@
+<!DOCTYPE HTML>
+<html lang="en" class="latte sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Build Flags - Megaton Guide</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href=".././theme/mdbook-admonish.css">
+        <link rel="stylesheet" href=".././theme/catppuccin.css">
+        <link rel="stylesheet" href=".././theme/catppuccin-admonish.css">
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "frappe" : "latte";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('latte')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="latte">Latte</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="frappe">Frappé</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="macchiato">Macchiato</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mocha">Mocha</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Megaton Guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="build-flags"><a class="header" href="#build-flags">Build Flags</a></h1>
+<p>You can customize build and linker flags applied to your C, C++, and assembly
+source files in <code>Megaton.toml</code>, using the <code>build.flags</code> object.</p>
+<p>There are 5 properties that can be set:</p>
+<ul>
+<li><code>common</code>: Common flags for all processes</li>
+<li><code>c</code> : Flags for compiling C sources <code>.c</code></li>
+<li><code>cxx</code> : Flags for compiling C++ sources <code>.cpp</code>, <code>.cc</code>, <code>.cxx</code>, <code>.c++</code></li>
+<li><code>as</code>: Flags for compiling assembly sources <code>.s</code>, <code>.asm</code></li>
+<li><code>ld</code>: Flags for linking</li>
+</ul>
+<p>Each flag property is an array of strings:</p>
+<pre><code class="language-toml">[build.flags]
+common = ["&lt;default&gt;"] 
+c = ["&lt;default&gt;", "-DDEBUG"] 
+cxx = ["&lt;default&gt;"]
+as = ["&lt;default&gt;"]
+ld = ["&lt;default&gt;"]
+</code></pre>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning"></a>
+</div>
+<div>
+<p>C++ compiler is used for linking. Flags for <code>ld</code>
+should be specified as <code>-Wl,--flag</code> instead of <code>--flag</code>.</p>
+</div>
+</div>
+<p>The string <code>&lt;default&gt;</code> is a special token used to include the
+default flags that are maintained by the megaton build tool
+plus extending from another set of flags (for example, the
+default flags of <code>cxx</code> include all <code>c</code> flags).</p>
+<p>The default flags can be found <a href="https://github.com/Pistonite/megaton/tree/main/buildcommon/flags.rs">here</a>, and the flag extension
+behavior is detailed below.</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th><code>&lt;default&gt;</code> includes</th></tr></thead><tbody>
+<tr><td><code>common</code></td><td>None</td></tr>
+<tr><td><code>c</code></td><td><code>common</code></td></tr>
+<tr><td><code>cxx</code></td><td><code>c</code></td></tr>
+<tr><td><code>as</code></td><td><code>cpp</code></td></tr>
+<tr><td><code>ld</code></td><td><code>common</code></td></tr>
+</tbody></table>
+</div>
+<p>Each property is also optional. If it's not set, it's equivalent
+to <code>["&lt;default&gt;"]</code>. Setting a property to an empty array <code>[]</code> means
+not add any flags.</p>
+<h2 id="includes-and-libraries"><a class="header" href="#includes-and-libraries">Includes and Libraries</a></h2>
+<p>Includes and libraries should be specified in <code>build.includes</code>,
+<code>build.libpaths</code>, and <code>build.libraries</code> respectively. See <a href="./module.html#includes">here</a> for more details.</p>
+<p>The build tool will also automatically include the headers for
+<code>libmegaton</code> and link with your project's rust code if the <code>[rust]</code> top-level section
+is configured.</p>
+<div id="admonition-danger" class="admonition admonish-danger" role="note" aria-labelledby="admonition-danger-title">
+<div class="admonition-title">
+<div id="admonition-danger-title">
+<p>Danger</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-danger"></a>
+</div>
+<div>
+<p>Rust support is not yet available</p>
+</div>
+</div>
+<h2 id="profiles"><a class="header" href="#profiles">Profiles</a></h2>
+<p>The build flags also support the <a href="./profiles.html">profile</a> system.</p>
+<p>The profile-specific flags for a profile <code>foo</code> is defined at <code>build.profiles.foo.flags</code>.
+The flags are merged with flags from the base <code>build.flags</code> in the following way:</p>
+<ul>
+<li>If a property is not specified, it will be the same as the ones in <code>build.flags</code></li>
+<li>If a property is specified, it will be appended to the ones in <code>build.flags</code></li>
+</ul>
+<p>For example:</p>
+<pre><code class="language-toml">[build.flags]
+c = ["&lt;default&gt;", "-DDEBUG"]
+
+[build.profiles.foo.flags]
+c = ["-DFOO=1"]
+</code></pre>
+<p>The C flags for the base profile will be the default flags plus <code>-DDEBUG</code>,
+while the C flags for the <code>foo</code> profile will be the default flags plus <code>-DDEBUG -DFOO=1</code>.</p>
+<p>There isn't a way to remove flags from the base profile.
+Typically, when you find yourself needing to remove a flag,
+you can restructure the flags and <a href="./profiles.html#configure-defaults">configure profile defaults</a>
+to get the desired behavior for selecting profile with command line.</p>
+<p>For example, if you want to build with <code>-DDEBUG</code> by default,
+and change it to <code>-DNODEBUG</code> for the <code>release</code> profile, you can do:</p>
+<pre><code class="language-toml">[profile]
+default = "debug"
+allow-base = false
+
+[build.flags]
+
+[build.profiles.debug.flags]
+c = ["&lt;default&gt;", "-DDEBUG"]
+
+[build.profiles.release.flags]
+c = ["&lt;default&gt;", "-DNODEBUG"]
+</code></pre>
+<p>With this configuration <code>megaton build</code> will build with <code>-DDEBUG</code>
+and <code>megaton build -p release</code> will build with <code>-DNODEBUG</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../config/module.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../config/profiles.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../config/module.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../config/profiles.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

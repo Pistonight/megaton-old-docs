@@ -1,0 +1,1001 @@
+<!DOCTYPE HTML>
+<html lang="en" class="latte sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Megaton Guide</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="./theme/mdbook-admonish.css">
+        <link rel="stylesheet" href="./theme/catppuccin.css">
+        <link rel="stylesheet" href="./theme/catppuccin-admonish.css">
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "frappe" : "latte";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('latte')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="latte">Latte</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="frappe">Frappé</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="macchiato">Macchiato</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mocha">Mocha</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Megaton Guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h1>
+<p>Megaton is a build tool and library for linking and patching NX modules
+at runtime.</p>
+<p>Credits:</p>
+<ul>
+<li><a href="https://github.com/shadowninja108/exlaunch">exlaunch</a> for the hooking and patching framework
+megaton is based on.</li>
+</ul>
+<h2 id="prerequisites"><a class="header" href="#prerequisites">Prerequisites</a></h2>
+<p>Make sure you have these installed:</p>
+<ul>
+<li><code>git</code></li>
+<li>Rust toolchain (<code>cargo</code>)</li>
+</ul>
+<p>These are just for installing the tool. The tool itself requires
+other tools to function, which you can install later.</p>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="install.html#admonition-warning"></a>
+</div>
+<div>
+<p>Currently, the installation is only tested on Linux.</p>
+</div>
+</div>
+<h2 id="install"><a class="header" href="#install">Install</a></h2>
+<ol>
+<li>First, clone the repository to where you want to install the tool
+<pre><code class="language-bash">git clone https://github.com/Pistonite/megaton path/to/install
+cd path/to/install
+</code></pre>
+</li>
+<li>Build the tool
+<pre><code class="language-bash">cargo run --release --bin megaton-buildtool -- install
+</code></pre>
+</li>
+<li>Add the <code>bin</code> directory to your <code>PATH</code>. For example, add the following to your shell profile:
+<pre><code class="language-bash">export PATH=$PATH:path/to/install/bin
+</code></pre>
+</li>
+<li>Finish the installation
+<pre><code class="language-bash">megaton install
+</code></pre>
+</li>
+</ol>
+<h2 id="update"><a class="header" href="#update">Update</a></h2>
+<p>To update the tool in the future, you can run <code>install</code> with <code>-u</code>/<code>--update</code> flag:</p>
+<pre><code class="language-bash">megaton install -u
+</code></pre>
+<p>This will <code>git pull</code> the repository and rebuild the tool.</p>
+<h2 id="check-environment"><a class="header" href="#check-environment">Check Environment</a></h2>
+<p>To check that you have the necessary tools installed, run</p>
+<pre><code class="language-bash">megaton checkenv
+</code></pre>
+<p>This will check for additional tools required to build projects</p>
+<div id="admonition-warning-1" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-1-title">
+<div class="admonition-title">
+<div id="admonition-warning-1-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="install.html#admonition-warning-1"></a>
+</div>
+<div>
+<p>If any tool is missing, you will need to install it manually.
+Rerun <code>megaton checkenv</code> after installing the tool to verify.</p>
+</div>
+</div>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="create-project"><a class="header" href="#create-project">Create Project</a></h1>
+<p>To initialize a new project, run the following command in an empty directory:</p>
+<pre><code class="language-bash">megaton init
+</code></pre>
+<p>This generates the following structure:</p>
+<pre><code>- src/
+  - main.cpp
+- Megaton.toml
+- .clang-format
+- .clangd
+- .gitignore
+</code></pre>
+<h2 id="build"><a class="header" href="#build">Build</a></h2>
+<p>To build the project the first time, you need to add the <code>--lib</code> flag
+to also build <code>libmegaton</code>. You don't need to do this for future builds
+of this and other projects, unless you updated the tool and need to rebuild
+the library</p>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="create_project.html#admonition-info"></a>
+</div>
+<div>
+<p>Most of the time you will want to use the megaton library.
+However if you don't, you can set <code>build.libmegaton</code> to <code>false</code>
+in the config, and skip it here</p>
+</div>
+</div>
+<pre><code class="language-bash">megaton build --lib
+</code></pre>
+<p>This should put the output NSO at <code>target/megaton/none/&lt;name&gt;.nso</code></p>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="create_project.html#admonition-tip"></a>
+</div>
+<div>
+<p>The build command also generates a <code>clangd</code>-compatible compile DB (<code>compile_commands.json</code>).
+The generated <code>.clangd</code> config already references this file, along
+with other useful settings to make it work out of the box for you</p>
+</div>
+</div>
+<div id="admonition-note" class="admonition admonish-note" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>Note</p>
+</div>
+<a class="admonition-anchor-link" href="create_project.html#admonition-note"></a>
+</div>
+<div>
+<p>Megaton is optimized for incremental build performance, which means
+it sometimes has compromised correctness and requires a <code>megaton clean</code> build. See <a href="./incremental_build.html">Incremental Build</a>
+for more information</p>
+</div>
+</div>
+<h2 id="entrypoint"><a class="header" href="#entrypoint">Entrypoint</a></h2>
+<p>Open <code>src/main.cpp</code> and you will see the following:</p>
+<pre><code class="language-cpp">#include &lt;megaton/prelude.h&gt;
+
+extern "C" void megaton_main() {
+    // Your code here
+}
+</code></pre>
+<p>The <code>megaton/prelude.h</code> include file includes primitive type definitions
+like <code>i32</code> and <code>u32</code> as well as <code>panic_</code> macros to help interfacing
+with the panic system. <code>megaton_main</code> is the main function of your module.</p>
+<div id="admonition-info-1" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-1-title">
+<div class="admonition-title">
+<div id="admonition-info-1-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="create_project.html#admonition-info-1"></a>
+</div>
+<div>
+<p>Libmegaton provides an entry point <code>__megaton_module_entry</code> that initializes
+the library and calls your main function. The entry point is called by
+RTLD when the module is loaded.</p>
+</div>
+</div>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="incremental-build"><a class="header" href="#incremental-build">Incremental Build</a></h1>
+<p>Megaton is optimized for incremental builds, i.e. the following cases:</p>
+<ul>
+<li>Rebuild after changing a source file</li>
+<li>Rebuild after creating/removing source files</li>
+<li>Rebuild after changing the build configuration</li>
+</ul>
+<p>Megaton also uses GCC's deps file and OS timestamps to make sure the correct changes are detected
+and rebuilt for incremental builds.</p>
+<p>However, there are some other types of change that may require a full rebuild,
+but isn't detected:</p>
+<ul>
+<li>Upgrading the toolchain (i.e. DevKitPro) or a tool used in the build
+<ul>
+<li>Run <code>megaton checkenv</code> and <code>megaton clean</code> to clear env cache and build cache</li>
+</ul>
+</li>
+<li>Updating the <code>megaton</code> tool or library
+<ul>
+<li>Run <code>megaton build --lib</code> to rebuild the library</li>
+</ul>
+</li>
+<li>Outputs/timestamps are manually changed
+<ul>
+<li>Run <code>megaton clean</code> to clear build cache</li>
+</ul>
+</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="build-config"><a class="header" href="#build-config">Build Config</a></h1>
+<p>The <code>Megaton.toml</code> file is used to configure the build options of your module.</p>
+<h2 id="module-options"><a class="header" href="#module-options">Module options</a></h2>
+<p>Open <code>Megaton.toml</code> in your project root. You should see:</p>
+<pre><code class="language-toml">[module]
+name = "..."
+title-id = 0xFFFFFFFFFFFFFFFF
+
+[build]
+sources = ["src"]
+includes = ["src"]
+</code></pre>
+<p><code>name</code> should already be auto-filled with the name of the folder when
+you run <code>megaton init</code>. You need to replace <code>title-id</code> with the title ID
+of the target game.</p>
+<h2 id="build-options"><a class="header" href="#build-options">Build options</a></h2>
+<h3 id="libmegaton-and-entry"><a class="header" href="#libmegaton-and-entry"><code>libmegaton</code> and <code>entry</code></a></h3>
+<p>By default, the build tool will link your module with <code>libmegaton</code>
+and use its entry point <code>__megaton_module_entry</code>, which calls
+your <code>megaton_main</code> function or your main function in Rust.</p>
+<p>If you don't want to use <code>libmegaton</code>, you can set:</p>
+<pre><code class="language-toml">[build]
+libmegaton = false
+entry = "your_main_function"
+</code></pre>
+<p><code>your_main_function</code> will be called by RTLD instead.</p>
+<h3 id="sources"><a class="header" href="#sources"><code>sources</code></a></h3>
+<p>Sources are directories where C, C++, or assembly source files are located.
+Nested directories will be automatically included.</p>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="config/module.html#admonition-info"></a>
+</div>
+<div>
+<p>Paths are relative to the project root (where <code>Megaton.toml</code> is located).</p>
+</div>
+</div>
+<h3 id="includes"><a class="header" href="#includes"><code>includes</code></a></h3>
+<p>Include directories for C and C++ source files.</p>
+<p>The default config assumes you will be putting headers and sources in the same
+<code>src</code> directory (common for non-library projects).</p>
+<div id="admonition-info-1" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-1-title">
+<div class="admonition-title">
+<div id="admonition-info-1-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="config/module.html#admonition-info-1"></a>
+</div>
+<div>
+<p>Paths are relative to the project root (where <code>Megaton.toml</code> is located).</p>
+</div>
+</div>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="config/module.html#admonition-tip"></a>
+</div>
+<div>
+<p>Using <code>-I</code> flags have the same effect. However, <code>includes</code> is preferred
+because it lets your specify relative paths. The build tool will convert
+the paths to absolute paths for the compiler.</p>
+</div>
+</div>
+<h3 id="libpaths-and-libraries"><a class="header" href="#libpaths-and-libraries"><code>libpaths</code> and <code>libraries</code></a></h3>
+<p>These options are useful if you are linking with additional libraries.
+<code>libpaths</code> is akin to <code>-L</code> flags, and <code>libraries</code> is akin to <code>-l</code> flags.</p>
+<pre><code class="language-toml">[build]
+libpaths = ["path/to/lib"]
+libraries = ["name"]
+</code></pre>
+<p>Like <code>includes</code>, paths are relative to the project root. Also,
+the build tool will detect when libraries are updated to invoke the linker
+again, even when nothing else has changed.</p>
+<h3 id="ldscripts"><a class="header" href="#ldscripts"><code>ldscripts</code></a></h3>
+<p>This option is used to specify additional linker scripts. For example,
+if you need to provide addresses to external functions</p>
+<pre><code class="language-toml">[build]
+ldscripts = ["path/to/script.ld"]
+</code></pre>
+<h2 id="build-flags"><a class="header" href="#build-flags">Build Flags</a></h2>
+<p>See <a href="config/./build_flags.html">Build Flags</a> for configuring build flags.</p>
+<h2 id="cargorust"><a class="header" href="#cargorust">Cargo/Rust</a></h2>
+<p>This is not available yet</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="build-flags-1"><a class="header" href="#build-flags-1">Build Flags</a></h1>
+<p>You can customize build and linker flags applied to your C, C++, and assembly
+source files in <code>Megaton.toml</code>, using the <code>build.flags</code> object.</p>
+<p>There are 5 properties that can be set:</p>
+<ul>
+<li><code>common</code>: Common flags for all processes</li>
+<li><code>c</code> : Flags for compiling C sources <code>.c</code></li>
+<li><code>cxx</code> : Flags for compiling C++ sources <code>.cpp</code>, <code>.cc</code>, <code>.cxx</code>, <code>.c++</code></li>
+<li><code>as</code>: Flags for compiling assembly sources <code>.s</code>, <code>.asm</code></li>
+<li><code>ld</code>: Flags for linking</li>
+</ul>
+<p>Each flag property is an array of strings:</p>
+<pre><code class="language-toml">[build.flags]
+common = ["&lt;default&gt;"] 
+c = ["&lt;default&gt;", "-DDEBUG"] 
+cxx = ["&lt;default&gt;"]
+as = ["&lt;default&gt;"]
+ld = ["&lt;default&gt;"]
+</code></pre>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="config/build_flags.html#admonition-warning"></a>
+</div>
+<div>
+<p>C++ compiler is used for linking. Flags for <code>ld</code>
+should be specified as <code>-Wl,--flag</code> instead of <code>--flag</code>.</p>
+</div>
+</div>
+<p>The string <code>&lt;default&gt;</code> is a special token used to include the
+default flags that are maintained by the megaton build tool
+plus extending from another set of flags (for example, the
+default flags of <code>cxx</code> include all <code>c</code> flags).</p>
+<p>The default flags can be found <a href="https://github.com/Pistonite/megaton/tree/main/buildcommon/flags.rs">here</a>, and the flag extension
+behavior is detailed below.</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th><code>&lt;default&gt;</code> includes</th></tr></thead><tbody>
+<tr><td><code>common</code></td><td>None</td></tr>
+<tr><td><code>c</code></td><td><code>common</code></td></tr>
+<tr><td><code>cxx</code></td><td><code>c</code></td></tr>
+<tr><td><code>as</code></td><td><code>cpp</code></td></tr>
+<tr><td><code>ld</code></td><td><code>common</code></td></tr>
+</tbody></table>
+</div>
+<p>Each property is also optional. If it's not set, it's equivalent
+to <code>["&lt;default&gt;"]</code>. Setting a property to an empty array <code>[]</code> means
+not add any flags.</p>
+<h2 id="includes-and-libraries"><a class="header" href="#includes-and-libraries">Includes and Libraries</a></h2>
+<p>Includes and libraries should be specified in <code>build.includes</code>,
+<code>build.libpaths</code>, and <code>build.libraries</code> respectively. See <a href="config/./module.html#includes">here</a> for more details.</p>
+<p>The build tool will also automatically include the headers for
+<code>libmegaton</code> and link with your project's rust code if the <code>[rust]</code> top-level section
+is configured.</p>
+<div id="admonition-danger" class="admonition admonish-danger" role="note" aria-labelledby="admonition-danger-title">
+<div class="admonition-title">
+<div id="admonition-danger-title">
+<p>Danger</p>
+</div>
+<a class="admonition-anchor-link" href="config/build_flags.html#admonition-danger"></a>
+</div>
+<div>
+<p>Rust support is not yet available</p>
+</div>
+</div>
+<h2 id="profiles"><a class="header" href="#profiles">Profiles</a></h2>
+<p>The build flags also support the <a href="config/./profiles.html">profile</a> system.</p>
+<p>The profile-specific flags for a profile <code>foo</code> is defined at <code>build.profiles.foo.flags</code>.
+The flags are merged with flags from the base <code>build.flags</code> in the following way:</p>
+<ul>
+<li>If a property is not specified, it will be the same as the ones in <code>build.flags</code></li>
+<li>If a property is specified, it will be appended to the ones in <code>build.flags</code></li>
+</ul>
+<p>For example:</p>
+<pre><code class="language-toml">[build.flags]
+c = ["&lt;default&gt;", "-DDEBUG"]
+
+[build.profiles.foo.flags]
+c = ["-DFOO=1"]
+</code></pre>
+<p>The C flags for the base profile will be the default flags plus <code>-DDEBUG</code>,
+while the C flags for the <code>foo</code> profile will be the default flags plus <code>-DDEBUG -DFOO=1</code>.</p>
+<p>There isn't a way to remove flags from the base profile.
+Typically, when you find yourself needing to remove a flag,
+you can restructure the flags and <a href="config/./profiles.html#configure-defaults">configure profile defaults</a>
+to get the desired behavior for selecting profile with command line.</p>
+<p>For example, if you want to build with <code>-DDEBUG</code> by default,
+and change it to <code>-DNODEBUG</code> for the <code>release</code> profile, you can do:</p>
+<pre><code class="language-toml">[profile]
+default = "debug"
+allow-base = false
+
+[build.flags]
+
+[build.profiles.debug.flags]
+c = ["&lt;default&gt;", "-DDEBUG"]
+
+[build.profiles.release.flags]
+c = ["&lt;default&gt;", "-DNODEBUG"]
+</code></pre>
+<p>With this configuration <code>megaton build</code> will build with <code>-DDEBUG</code>
+and <code>megaton build -p release</code> will build with <code>-DNODEBUG</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="profiles-1"><a class="header" href="#profiles-1">Profiles</a></h1>
+<p>The profile system allows you to have different configurations/targets
+for your project. An example is having different build flags
+and dependencies when targeting different versions of a game.</p>
+<p>The profile system applies to the following top-level sections:</p>
+<ul>
+<li><code>[build]</code></li>
+<li><code>[rust]</code></li>
+<li><code>[check]</code></li>
+</ul>
+<div id="admonition-danger" class="admonition admonish-danger" role="note" aria-labelledby="admonition-danger-title">
+<div class="admonition-title">
+<div id="admonition-danger-title">
+<p>Danger</p>
+</div>
+<a class="admonition-anchor-link" href="config/profiles.html#admonition-danger"></a>
+</div>
+<div>
+<p>Rust support is not yet available</p>
+</div>
+</div>
+<p>Profiles for a top-level section like <code>[build]</code>
+are specified in the <code>profiles</code> object,
+which is a map of profile names to the configuration.
+For example, <code>[build.profiles.foo]</code> has the same
+schema as <code>[build]</code>, and should contain configuration for
+the <code>foo</code> profile.</p>
+<pre><code class="language-toml">[build]
+sources = ["src"]
+
+[build.profiles.foo]
+sources = ["src_foo"]
+</code></pre>
+<p>Profiles can be selected when building by using
+<code>megaton build --profile PROFILE</code>.
+For the example above, running <code>megaton build --profile foo</code>
+will include both <code>src</code> and <code>src_foo</code> as source directories.</p>
+<div id="admonition-note" class="admonition admonish-note" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>Note</p>
+</div>
+<a class="admonition-anchor-link" href="config/profiles.html#admonition-note"></a>
+</div>
+<div>
+<p><code>none</code> is a reserved profile name for the base profile
+and cannot be used as a profile name. Likewise, <code>megaton build --profile none</code>
+will use the base profile, which is the default behavior</p>
+</div>
+</div>
+<p>When both the base profile and a custom profile specify the same
+property, like the example above with the <code>sources</code> property,
+the values are merged in the following manner:</p>
+<ul>
+<li>If the property is an array, the values from the custom profile
+is appended to the base profile</li>
+<li>Otherwise, value from the custom profile overrides the base</li>
+</ul>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="config/profiles.html#admonition-info"></a>
+</div>
+<div>
+<p>Nested map properties like <code>build.flags</code> are recursively merged,
+and should be specified like <code>[build.profiles.foo.flags]</code>, <strong>NOT</strong> <code>[build.flags.profiles.foo]</code></p>
+</div>
+</div>
+<h2 id="configure-defaults"><a class="header" href="#configure-defaults">Configure Defaults</a></h2>
+<p>The <code>profile.default</code> optional property can be used to:</p>
+<ol>
+<li>Specify which profile to use when <code>megaton build</code> is run without <code>-p</code>/<code>--profile</code></li>
+<li>Require a profile to be specified when running <code>megaton build</code></li>
+</ol>
+<p>When the property is not specified, <code>megaton build</code> will use the base profile (i.e. the <code>none</code> profile)</p>
+<p>When the property is set to empty string, a profile must be specified when running <code>megaton build</code>.
+This is useful when multiple profiles are present, but none of them makes sense to be the default.</p>
+<pre><code class="language-toml">[module]
+name = "example"
+
+[profile]
+default = "" 
+# Run with `megaton build -p PROFILE`
+</code></pre>
+<p>When there makes sense to be a default, you can set <code>default</code> to that
+so <code>megaton build</code> will select that profile when <code>-p</code> is not specified</p>
+<pre><code class="language-toml">[module]
+name = "example"
+default = "foo" 
+# Run with `megaton build` -&gt; use foo
+# Run with `megaton build -p none` -&gt; use none (base profile)
+</code></pre>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="config/profiles.html#admonition-tip"></a>
+</div>
+<div>
+<p>If a profile other than <code>none</code> should be the default for <code>clangd</code>,
+also change the <code>CompileDatabase</code> property in <code>.clangd</code> to the desired
+output location</p>
+</div>
+</div>
+<p>If the base profile is not meant to be run, set the <code>allow-base</code>
+property to <code>false</code></p>
+<pre><code class="language-toml">[module]
+name = "example"
+default = "foo" 
+allow-base = false
+# Run with `megaton build` -&gt; use foo
+# Run with `megaton build -p none` -&gt; error
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="check"><a class="header" href="#check">Check</a></h1>
+<p>The build tool can check the built ELF to help catch issues early,
+saving you time debugging crashes.</p>
+<h2 id="dynamic-symbols"><a class="header" href="#dynamic-symbols">Dynamic Symbols</a></h2>
+<p>Your module is built as a shared object, which means any unresolved
+symbols are treated as dynamic symbols imported at runtime by RTLD.
+However, if no such symbol exists, RTLD will abort the process.</p>
+<p>The build tool allows you to check the ELF against a list of known
+dynamic symbols that exist at runtime. The symbol listing
+can be obtained by running <code>objdump -T</code> on the other libraries
+loaded at runtime.</p>
+<p>Once you have the symbols dumped, add the following <code>check</code> configuration
+to <code>Megaton.toml</code>:</p>
+<pre><code class="language-toml">[check]
+symbols = [
+    "path/to/symbol-file.syms",
+    # ... add more symbol files here
+]
+</code></pre>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="config/check.html#admonition-info"></a>
+</div>
+<div>
+<p>Like other paths in <code>Megaton.toml</code>, paths are relative to the project root.</p>
+</div>
+</div>
+<p>Rebuild the project, and the checker should run after linking the ELF</p>
+<pre><code class="language-bash">megaton build
+</code></pre>
+<p>If there are false positives, you can add them to the <code>ignore</code> list:</p>
+<pre><code class="language-toml">[check]
+ignore = [
+    "__magic_symbol",
+    # ... add more symbols to ignore here
+]
+symbols = [
+    "path/to/symbol-file.syms",
+    # ... add more symbol files here
+]
+</code></pre>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="config/check.html#admonition-tip"></a>
+</div>
+<div>
+<p>Any symbol that starts with <code>.</code> are automatically ignored.</p>
+</div>
+</div>
+<h2 id="disallowed-instructions"><a class="header" href="#disallowed-instructions">Disallowed Instructions</a></h2>
+<p>By default, the checker also checks the instructions in the ELF
+to make sure there aren't any instructions that will crash
+when executed, such as privileged instructions or <code>hlt</code>.</p>
+<p>You can add more instructions to the disallowed list, by
+specifying a regex pattern for the mnemonic of the instruction:</p>
+<pre><code class="language-toml">[check]
+disallowed-instructions = [
+    # ... add more instructions here
+]
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="cc-api"><a class="header" href="#cc-api">C/C++ API</a></h1>
+<p>The Megaton C/C++ library offers tools for accessing the state of runtime modules, as well as for patching and hooking. A significant portion of the systems for patching and hooking has been derived from <a href="https://github.com/shadowninja108/exlaunch">exlaunch</a>.</p>
+<h2 id="prelude-includes"><a class="header" href="#prelude-includes">Prelude Includes</a></h2>
+<p>Include the <code>&lt;megaton/prelude.h&gt;</code> header to include common types and macros.
+This is sometimes unnecessary if you are including other <code>megaton</code> API headers.</p>
+<h2 id="private-headers"><a class="header" href="#private-headers">Private Headers</a></h2>
+<p>Headers from <code>megaton/__priv</code> are internal headers and should not be included
+in your project. The functionality is exposed through the public headers,
+which provide more ergonomic and secure APIs.</p>
+<h2 id="naming-convention"><a class="header" href="#naming-convention">Naming Convention</a></h2>
+<p>The megaton public API has the following naming convention:</p>
+<ul>
+<li><code>PascalCase</code> for structs and classes</li>
+<li><code>snake_case</code> for functions</li>
+<li><code>snake_case_</code> for macros (with trailing underscore)</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="defines"><a class="header" href="#defines">Defines</a></h1>
+<p>In your project C/C++ sources, you can use these defines provided by <code>megaton</code> build tool.</p>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="capi/defines.html#admonition-tip"></a>
+</div>
+<div>
+<p>If the defines are not resolved correctly by your IDE/LSP server, try <code>megaton build --compdb</code>
+to rebuild the compile database and restart your IDE/LSP server.</p>
+</div>
+</div>
+<div id="admonition-tip-1" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-1-title">
+<div class="admonition-title">
+<div id="admonition-tip-1-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="capi/defines.html#admonition-tip-1"></a>
+</div>
+<div>
+<p>Most of the defines can be accessed through a C++ API instead of macros.</p>
+</div>
+</div>
+<h2 id="megart_nx_module_name"><a class="header" href="#megart_nx_module_name"><code>MEGART_NX_MODULE_NAME</code></a></h2>
+<p>String literal containing the name of the module, for example <code>"my_module"</code>.</p>
+<h2 id="megart_nx_module_name_len"><a class="header" href="#megart_nx_module_name_len"><code>MEGART_NX_MODULE_NAME_LEN</code></a></h2>
+<p>Length of the module name, for example <code>8</code>.</p>
+<h2 id="megart_title_id"><a class="header" href="#megart_title_id"><code>MEGART_TITLE_ID</code></a></h2>
+<p>Title ID of the module as a numeric literal, for example <code>0x0100000000000000</code>.</p>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="capi/defines.html#admonition-warning"></a>
+</div>
+<div>
+<p>The actual flag passed to compiler is the value in decimal, not hex.</p>
+</div>
+</div>
+<h2 id="megart_title_id_hex"><a class="header" href="#megart_title_id_hex"><code>MEGART_TITLE_ID_HEX</code></a></h2>
+<p>Hex string literal of the title ID, for example <code>"0100000000000000"</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="module-cc"><a class="header" href="#module-cc">Module (C/C++)</a></h1>
+<h2 id="module-information"><a class="header" href="#module-information">Module Information</a></h2>
+<p>The <code>&lt;megaton/module.h&gt;</code> header provides information about the module.</p>
+<ul>
+<li>Module name: <code>const char* megaton::module_name()</code></li>
+<li>Length of module name: <code>size_t megaton::module_name_len()</code></li>
+<li>Title ID: <code>u64 megaton::title_id()</code></li>
+<li>Title ID as hex string: <code>const char* megaton::title_id_hex()</code></li>
+</ul>
+<h2 id="module-layout"><a class="header" href="#module-layout">Module Layout</a></h2>
+<p>The <code>&lt;megaton/module_layout.h&gt;</code> header provides information about
+runtime memory layout of the module</p>
+<p>See <a href="https://github.com/Pistonite/megaton/blob/main/lib/include/megaton/module_layout.h">the source file</a> for details</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="patching-in-c"><a class="header" href="#patching-in-c">Patching in C++</a></h1>
+<p>The C++ Patching API provides a stream-like interface for patching
+the main binary.</p>
+<p>All patching should be done in the main function (i.e. <code>megaton_main</code>),
+since editing the executable is not thread safe.</p>
+<h2 id="stream"><a class="header" href="#stream">Stream</a></h2>
+<p>The <code>main_stream</code> function constructs a patching stream starting
+at an offset from the main binary. The <code>&lt;&lt;</code> operator is used
+to patch the instructions. The write head will automatically advance
+by the number of instructions written.</p>
+<pre><code class="language-cpp">#include &lt;megaton/patch.h&gt;
+
+void patch() {
+    megaton::patch::main_stream(0x02345678)
+        &lt;&lt; 0x1E2E1008  // fmov S8, #1.0
+        &lt;&lt; 0xBD045BEC; // str, S12, [SP, #0x458]
+}
+</code></pre>
+<div id="admonition-note" class="admonition admonish-note" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>Note</p>
+</div>
+<a class="admonition-anchor-link" href="capi/patching.html#admonition-note"></a>
+</div>
+<div>
+<p>The <code>exl::armv8</code> types to generate instructions with CPP classes
+are deprecated. They will be replaced with something more ergonomic
+in the future.</p>
+<p>For now, you can use tools like https://armconverter.com to generate
+the instructions. Make sure to get the correct endianness.</p>
+</div>
+</div>
+<p>The stream implements the RAII pattern. The cache will be flushed
+when the stream is destroyed or goes out of scope.</p>
+<h2 id="branching"><a class="header" href="#branching">Branching</a></h2>
+<p>Use the <code>megaton::patch::b</code> and <code>megaton::patch::bl</code> functions
+to create branch instructions to a function pointer. The relative
+offset is calculated automatically.</p>
+<pre><code class="language-cpp">#include &lt;megaton/patch.h&gt;
+
+void my_func() {
+    // Your code here
+}
+
+void patch() {
+    megaton::patch::main_stream(0x02345678)
+        &lt;&lt; megaton::patch::b(my_func);
+}
+</code></pre>
+<h2 id="skip"><a class="header" href="#skip">Skip</a></h2>
+<p>Use <code>megaton::patch::skip(n)</code> to skip <code>n</code> instructions (i.e. advance
+the write head without changing the instruction).</p>
+<pre><code class="language-cpp">#include &lt;megaton/patch.h&gt;
+
+void patch() {
+    megaton::patch::main_stream(0x02345678)
+        &lt;&lt; 0x1E2E1008  // fmov S8, #1.0
+        &lt;&lt; megaton::patch::skip(2) // skip 2 instructions
+        &lt;&lt; 0xBD045BEC; // str, S12, [SP, #0x458]
+}
+</code></pre>
+<h2 id="repeat"><a class="header" href="#repeat">Repeat</a></h2>
+<p>Use <code>megaton::patch::repeat(n, insn)</code> to repeated write an instruction <code>n</code> times.</p>
+<pre><code class="language-cpp">#include &lt;megaton/patch.h&gt;
+
+void patch() {
+    megaton::patch::main_stream(0x02345678)
+        // write 3 nops
+        &lt;&lt; megaton::patch::repeat(3, exl::armv8::inst::Nop());
+}
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="hooking-in-c"><a class="header" href="#hooking-in-c">Hooking in C++</a></h1>
+<p>The C++ Hooking API allows injecting custom callbacks into functions
+in the main module.</p>
+<p>There are 3 types of hooks:</p>
+<ul>
+<li><strong>Replace</strong>: Replace the original function with your implementation</li>
+<li><strong>Trampoline</strong>: Inject a trampoline callback in the original function. You
+can call the original function in the trampoline.</li>
+<li><strong>Inline</strong>: Inject a trampoline callback at an instruction to inspect or
+modify the registers</li>
+</ul>
+<p>To get started, include the <code>&lt;megaton/hook.h&gt;</code> header, then declare
+a hook as a struct with provided macros. The following example
+declares a hook to replace a function:</p>
+<pre><code class="language-cpp">#include &lt;megaton/hook.h&gt;
+
+struct hook_replace_(foo) {
+    target_offset_(0x00345678)
+    static int call(int a, int b) {
+        return a + b;
+    }
+};
+</code></pre>
+<p>Note:</p>
+<ul>
+<li><code>hook_replace_</code> is macro for defining the hook struct.
+It can be replaced with <code>hook_trampoline_</code> or <code>hook_inline_</code> for a different hook type</li>
+<li>The <code>call</code> function defines the hook callback (i.e. code to run when the hooked function
+or code is called). It must be <code>static</code></li>
+<li>For replace and trampoline hooks, the <code>call</code> function's signature should match
+the signature of the hooked function.</li>
+<li>The <code>target_offset_</code> macro declares the target offset in the main module
+where the hook will be installed. This is optional.</li>
+</ul>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="capi/hooking.html#admonition-warning"></a>
+</div>
+<div>
+<p>When hooking a (non-static) member function, the callback should still
+be a static function, with the <code>this</code> pointer passed as the first argument.</p>
+</div>
+</div>
+<p>For inline hooks, the <code>call</code> function should take in an <code>InlineCtx</code> pointer,
+which can be used to access the registers</p>
+<pre><code class="language-cpp">#include &lt;megaton/hook.h&gt;
+
+struct hook_inline_(foobar) {
+    target_offset_(0x00345678)
+    static void call(InlineCtx* ctx) {
+        // Your code here
+        // read X20
+        u64 x20 = ctx-&gt;x&lt;20&gt;();
+        // set w8
+        ctx-&gt;w&lt;8&gt;() = 0x12345678;
+    }
+};
+
+</code></pre>
+<h2 id="installing-the-hook"><a class="header" href="#installing-the-hook">Installing the Hook</a></h2>
+<p>Once the hook struct is defined, it needs to be installed when your module
+loads. Your main function's code path should at some point call one of the install
+functions:</p>
+<pre><code class="language-cpp">
+// should be called by your main function
+void install_my_hooks() {
+    foo::install();
+    foobar::install();
+}
+
+</code></pre>
+<p>The <code>install</code> function is defined by the <code>target_offset_</code> macro, and
+will install the function at an offset in the main module.</p>
+<p>Without <code>target_offset_</code>, you can also manually specify the hook target
+at install time:</p>
+<pre><code class="language-cpp">foobar::install_at_offset(0x00345678); // install at offset to main module
+</code></pre>
+<p>This is useful if the offset is not known at compile time.</p>
+<h2 id="pointer-to-member-function-ptmf-pitfalls"><a class="header" href="#pointer-to-member-function-ptmf-pitfalls">Pointer-to-member-function (PTMF) pitfalls</a></h2>
+<p>It's recommended to always use offsets for hooking, as function pointers
+can have unexpected behavior with compilers. For example, the following
+code will NOT work:</p>
+<pre><code class="language-cpp">struct hook_replace_(foo_hook) {
+    static void call(void* this, int b) {
+        // ...
+    }
+};
+
+struct Foo {
+    void foo(int b); // member function to hook, defined in the main module
+};
+
+void install_my_hooks() {
+    foo_hook::install_at(reinterpret_cast&lt;uintptr_t&gt;(&amp;Foo::foo));
+}
+</code></pre>
+<p>This is because <code>Foo::foo</code> is a member function. Pointer-to-member-functions,
+or PTMFs, have compiler-specific implementation and may not be a simple
+(narrow) pointer. This is especially true for virtual functions.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+    </div>
+    </body>
+</html>
